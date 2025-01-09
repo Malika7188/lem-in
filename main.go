@@ -18,7 +18,7 @@ func main() {
 	}
 
 	for _, antf := range antfarm.Rooms {
-		fmt.Printf("%s, %d, %d", antf.Name, antf.X, antf.Y)
+		fmt.Printf("%s, %d, %d\n", antf.Name, antf.X, antf.Y)
 	}
 	path := functions.Bfs(antfarm)
 	if path == nil {
