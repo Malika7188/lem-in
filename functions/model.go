@@ -1,15 +1,15 @@
 package functions
 
 type Room struct {
-	Name string
-	X, Y int
-	Links []Room
+	Name    string
+	X, Y    int
+	Links   []*Room
 	IsStart bool
-	IsEnd bool
+	IsEnd   bool
 }
 
 type AntFarm struct {
-	Rooms map[string]*Room
+	Rooms     map[string]*Room
 	startRoom string
-	endRoom string
+	endRoom   string
 }
