@@ -7,7 +7,7 @@ import (
 	"strings"
 )
 
-func parseRoom(line string, antfarm *AntFarm, IsStart, IsEnd bool) {
+func ParseRoom(line string, antfarm *AntFarm, IsStart, IsEnd bool) {
 	parts := strings.Fields(line)
 	if len(parts) < 3 {
 		fmt.Println("Invalid room format")

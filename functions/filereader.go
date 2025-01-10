@@ -30,19 +30,19 @@ func Reader(filename string) (*AntFarm, error) {
 			if scanner.Scan() {
 				line = scanner.Text() // Get the next line containing the start room details
 
-				parseRoom(line, antfarm, true, false) // Parse the start room.
+				ParseRoom(line, antfarm, true, false) // Parse the start room.
 			}
 
 		} else if line == "##end" { //handled ##end command
 			parsingInput = true
 			if scanner.Scan() {
 				line = scanner.Text()
-				parseRoom(line, antfarm, false, true)
+				ParseRoom(line, antfarm, false, true)
 			}
 
 		}
 		if parsingInput && len(strings.Fields(line)) == 3 {
-			parseRoom(line, antfarm, false, false)
+			ParseRoom(line, antfarm, false, false)
 		} else if !strings.Contains(line, " ") && strings.Contains(line, "-") {
 			ParseLink(line, antfarm)
 		}
