@@ -24,8 +24,8 @@ func parseRoom(line string, antfarm *AntFarm, IsStart, IsEnd bool) {
 	room := &Room{Name: parts[0], X: x, Y: y, IsStart: IsStart, IsEnd: IsEnd}
 	antfarm.Rooms[room.Name] = room
 	if IsStart {
-		antfarm.startRoom = room.Name
+		antfarm.StartRoom = room.Name
 	} else if IsEnd {
-		antfarm.endRoom = room.Name
+		antfarm.EndRoom = room.Name
 	}
 }

@@ -10,6 +10,6 @@ type Room struct {
 
 type AntFarm struct {
 	Rooms     map[string]*Room
-	startRoom string
-	endRoom   string
+	StartRoom string
+	EndRoom   string
 }

@@ -2,9 +2,9 @@ package functions
 
 // Bfs finds a path from startRoom to endRoom in an AntFarm using Breadth-First Search.
 func Bfs(antfarm *AntFarm) []string {
-	pathsQueue := [][]string{{antfarm.startRoom}} // holds multiple paths being explored and starts with a path containing startroom
+	pathsQueue := [][]string{{antfarm.StartRoom}} // holds multiple paths being explored and starts with a path containing startroom
 	visited := make(map[string]bool)              //keeps track of rooms that already been visited
-	visited[antfarm.startRoom] = true             //sets the satrtroom as visited to avoid redundancy/revisit
+	visited[antfarm.StartRoom] = true             //sets the satrtroom as visited to avoid redundancy/revisit
 
 	for len(pathsQueue) > 0 { //the loop continues as long as there are pathqueues to be visited
 		path := pathsQueue[0]
@@ -12,7 +12,7 @@ func Bfs(antfarm *AntFarm) []string {
 		room := path[len(path)-1]   //represent the last room where path has reached
 		nextPath := []string{}
 
-		if room == antfarm.endRoom {
+		if room == antfarm.EndRoom {
 			return path
 		}
 

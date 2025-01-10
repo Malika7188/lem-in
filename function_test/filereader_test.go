@@ -2,73 +2,41 @@ package functions_test
 
 import (
 	"lem-in/functions"
-	"os"
 	"testing"
 )
 
 func TestReader(t *testing.T) {
-	// Create a temporary input file for testing
-	inputData := `
-		##start
-		start_room 0 0
-		##end
-		end_room 10 10
-		middle_room 5 5
-		start_room-middle_room
-		middle_room-end_room
-	`
-	tmpFile, err := os.CreateTemp("", "antfarm_test_*.txt")
+	filename := "testdata/sample_input.txt"
+	antFarm, err := functions.Reader(filename)
 	if err != nil {
-		t.Fatalf("Failed to create temporary file: %v", err)
-	}
-	defer os.Remove(tmpFile.Name())
-
-	_, err = tmpFile.WriteString(inputData)
-	if err != nil {
-		t.Fatalf("Failed to write to temporary file: %v", err)
-	}
-	tmpFile.Close()
-
-	// Test the Reader function
-	antFarm, err := functions.Reader(tmpFile.Name())
-	if err != nil {
-		t.Fatalf("Reader returned an error: %v", err)
+		t.Fatalf("Reader failed: %v", err)
 	}
 
-	// Validate the contents of the AntFarm
-	if antFarm == nil {
-		t.Fatal("Reader returned a nil AntFarm")
-	}
-
-	// Check that all rooms are present
+	// Validate rooms
 	if len(antFarm.Rooms) != 3 {
 		t.Fatalf("Expected 3 rooms, got %d", len(antFarm.Rooms))
 	}
 
-	// Check specific room properties
-	startRoom := antFarm.Rooms["start_room"]
-	if startRoom == nil || !startRoom.IsStart {
-		t.Fatal("start_room is missing or not marked as the start")
+	startRoom := antFarm.Rooms["start"]
+	endRoom := antFarm.Rooms["end"]
+	room1 := antFarm.Rooms["room1"]
+
+	// Check if start and end rooms are correctly identified
+	if antFarm.StartRoom != "start" {
+		t.Fatalf("Expected start room to be 'start', got %s", antFarm.StartRoom)
+	}
+	if antFarm.EndRoom != "end" {
+		t.Fatalf("Expected end room to be 'end', got %s", antFarm.EndRoom)
 	}
 
-	endRoom := antFarm.Rooms["end_room"]
-	if endRoom == nil || !endRoom.IsEnd {
-		t.Fatal("end_room is missing or not marked as the end")
+	// Validate room links
+	if len(startRoom.Links) != 1 || startRoom.Links[0] != room1 {
+		t.Fatalf("start room should link to room1")
 	}
-
-	middleRoom := antFarm.Rooms["middle_room"]
-	if middleRoom == nil {
-		t.Fatal("middle_room is missing")
+	if len(room1.Links) != 2 || room1.Links[0] != startRoom || room1.Links[1] != endRoom {
+		t.Fatalf("room1 should link to start and end rooms")
 	}
-
-	// Check room connections
-	if len(startRoom.Links) != 1 || startRoom.Links[0] != middleRoom {
-		t.Fatal("start_room is not linked correctly")
-	}
-	if len(middleRoom.Links) != 2 || middleRoom.Links[0] != startRoom || middleRoom.Links[1] != endRoom {
-		t.Fatal("middle_room is not linked correctly")
-	}
-	if len(endRoom.Links) != 1 || endRoom.Links[0] != middleRoom {
-		t.Fatal("end_room is not linked correctly")
+	if len(endRoom.Links) != 1 || endRoom.Links[0] != room1 {
+		t.Fatalf("end room should link to room1")
 	}
 }
