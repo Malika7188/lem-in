@@ -9,7 +9,7 @@ import (
 func main() {
 	if len(os.Args) < 2 {
 		fmt.Println("invalid input")
-		os.Exit(0)
+		return
 	}
 
 	antfarm, err := functions.Reader(os.Args[1])
@@ -23,6 +23,6 @@ func main() {
 	path := functions.Bfs(antfarm)
 	if path == nil {
 		fmt.Println("ERROR: no path from start to end")
-		os.Exit(0)
+		return
 	}
 }
