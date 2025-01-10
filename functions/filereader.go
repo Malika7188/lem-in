@@ -50,7 +50,9 @@ func Reader(filename string) (*AntFarm, error) {
 				return nil, err
 			}
 		} else if !strings.Contains(line, " ") && strings.Contains(line, "-") {
-			ParseLink(line, antfarm)
+			if err:= ParseLink(line, antfarm); err != nil {
+				return nil, err
+			}
 		}
 	}
 	return antfarm, nil

@@ -15,6 +15,7 @@ func main() {
 	antfarm, err := functions.Reader(os.Args[1])
 	if err != nil {
 		fmt.Printf("Error reading the file")
+		return
 	}
 
 	for _, antf := range antfarm.Rooms {
