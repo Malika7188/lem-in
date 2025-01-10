@@ -7,7 +7,7 @@ import (
 )
 
 func main() {
-	if len(os.Args) < 2 {
+	if len(os.Args) < 2 || len(os.Args) > 2 {
 		fmt.Println("invalid input")
 		return
 	}
