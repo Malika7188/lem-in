@@ -11,7 +11,6 @@ func Reader(filename string) (*AntFarm, error) {
 	files, err := os.Open(filename)
 	if err != nil {
 		return nil, fmt.Errorf("error reading file")
-		// os.Exit(0)
 	}
 	defer files.Close()
 

@@ -30,12 +30,18 @@ func TestParseLink(t *testing.T) {
 
 	// Test parsing a link to a non-existing room
 	t.Run("Link to non-existing room", func(t *testing.T) {
-		defer func() {
-			if r := recover(); r == nil {
-				t.Fatalf("Expected ParseLink to panic for non-existing room")
-			}
-		}()
-		functions.ParseLink("0-5", antFarm)
+		err := functions.ParseLink("0-5", antFarm)
+		
+		// Check if error was returned
+		if err == nil {
+			t.Fatalf("Expected ParseLink to return an error for non-existing room")
+		}
+
+		// Check if the error message is correct
+		expectedErrMsg := "Error: link to nonexisting rooms"
+		if err.Error() != expectedErrMsg {
+			t.Errorf("Expected error message: %s, but got: %s", expectedErrMsg, err.Error())
+		}
 	})
 
 	// Test parsing an invalid link format
