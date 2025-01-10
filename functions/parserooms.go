@@ -9,7 +9,6 @@ import (
 func ParseRoom(line string, antfarm *AntFarm, IsStart, IsEnd bool) error {
 	parts := strings.Fields(line)
 	if len(parts) < 3 {
-		fmt.Println("Invalid room format")
 		return fmt.Errorf("invalid room format")
 	}
 
@@ -17,8 +16,7 @@ func ParseRoom(line string, antfarm *AntFarm, IsStart, IsEnd bool) error {
 	y, err1 := strconv.Atoi(parts[2])
 
 	if err != nil || err1 != nil {
-		fmt.Println("Error: Invalid Room cordinates")
-		return fmt.Errorf("invalid room cordinates")
+		return fmt.Errorf("error: invalid room cordinates")
 	}
 	room := &Room{Name: parts[0], X: x, Y: y, IsStart: IsStart, IsEnd: IsEnd}
 	antfarm.Rooms[room.Name] = room
