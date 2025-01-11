@@ -14,7 +14,7 @@ func ParseLink(line string, antfarm *AntFarm) error{
 	room1, room2 := parts[0], parts[1]
 
 	if antfarm.Rooms[room1] == nil || antfarm.Rooms[room2] == nil {
-		return fmt.Errorf("error: link to nonexisting rooms")
+		return fmt.Errorf("ERROR: invalid data format")
 	}
 
 	antfarm.Rooms[room1].Links = append(antfarm.Rooms[room1].Links, antfarm.Rooms[room2])
