@@ -9,6 +9,7 @@ type Room struct {
 }
 
 type AntFarm struct {
+	AntNumber int
 	Rooms     map[string]*Room
 	StartRoom string
 	EndRoom   string

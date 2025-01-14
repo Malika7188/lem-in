@@ -4,6 +4,7 @@ import (
 	"bufio"
 	"fmt"
 	"os"
+	"strconv"
 	"strings"
 )
 
@@ -16,43 +17,45 @@ func Reader(filename string) (*AntFarm, error) {
 
 	scanner := bufio.NewScanner(files)
 	// var antfarm AntFarm
-	antfarm := &AntFarm{Rooms: make(map[string]*Room)} // Create an AntFarm struct with an empty map for storing rooms 
-	parsingInput := false // Flag to indicate if we are currently parsing room input.
+	antfarm := &AntFarm{Rooms: make(map[string]*Room)} // Create an AntFarm struct with an empty map for storing rooms
+	start, end := false, false
 
 	for scanner.Scan() {
 		line := scanner.Text()
 		if line == "" || strings.HasPrefix(line, "#") && !strings.HasPrefix(line, "##") { // Skip empty lines and comments except special commands like ##start and ##end
 			continue
 		}
-		if line == "##start" { //handled ##start command
-			parsingInput = true // Set flag for parsing the next line as the start room
-			if scanner.Scan() {
-				line = scanner.Text() // Get the next line containing the start room details
+		num, ok := IsInt(line)
+		if ok {
+			antfarm.AntNumber = num
+		}
 
-				if err := ParseRoom(line, antfarm, true, false); err != nil {
-					return nil, err
-				} // Parse the start room.
-			}
+		if line == "##start" { //handled ##start command
+			start = true
 
 		} else if line == "##end" { //handled ##end command
-			parsingInput = true
-			if scanner.Scan() {
-				line = scanner.Text()
-				if err := ParseRoom(line, antfarm, false, true); err != nil {
-					return nil, err
-				}
-			}
+			end = true
 
 		}
-		if parsingInput && len(strings.Fields(line)) == 3 {
-			if err := ParseRoom(line, antfarm, false, false); err != nil {
+		if len(strings.Fields(line)) == 3 {
+			if err := ParseRoom(line, antfarm, start, end); err != nil {
 				return nil, err
 			}
+			start, end = false, false
 		} else if !strings.Contains(line, " ") && strings.Contains(line, "-") {
-			if err:= ParseLink(line, antfarm); err != nil {
+			if err := ParseLink(line, antfarm); err != nil {
 				return nil, err
 			}
 		}
 	}
 	return antfarm, nil
+}
+
+func IsInt(line string) (int, bool) {
+
+	num, err := strconv.Atoi(line)
+	if err != nil {
+		return 0, false
+	}
+	return num, true
 }
