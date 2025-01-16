@@ -5,31 +5,52 @@ import (
 	"strings"
 )
 
-func AntsMoves(direction []string, ants int) {
-	path := make([]int, ants)
+// AntsMoves prints the correct movements of ants from room to room
+func AntsMoves(paths [][]string, ants int) {
+	antPositions := make([]int, ants)      // Track current step of each ant in its path
+	occupiedRooms := make(map[string]bool) // Track occupied rooms
+	moveCount := 0
 
-	for {
-		moved := false
+	for moveMade := true; moveMade; {
 		moves := []string{}
+		moveMade = false
+		moveCount++
 
-		for i := 0; i < ants; i++ {
-			if path[i] != len(direction)-1 {
-				path[i]++
-				moves = append(moves, fmt.Sprintf("L%d-%s", i+1, direction[path[i]]))
-				moved = true
+		for ant := 0; ant < ants; ant++ {
+			if len(paths) == 0 || len(paths[ant%len(paths)]) == 0 {
+				continue
+			}
+			
+			currentPath := paths[ant%len(paths)]
+			currentPos := antPositions[ant]
+
+			if currentPos < len(currentPath)-1 {
+				nextRoom := currentPath[currentPos+1]
+				if !occupiedRooms[nextRoom] || nextRoom == currentPath[len(currentPath)-1] {
+					// Move ant to next position
+					antPositions[ant]++
+					move := fmt.Sprintf("L%d-%s", ant+1, nextRoom)
+					moves = append(moves, move)
+					occupiedRooms[nextRoom] = true
+					moveMade = true
+				}
 			}
 		}
+
+		// Reset room occupancy except for the final room
+		for room := range occupiedRooms {
+			if room != paths[0][len(paths[0])-1] {
+				delete(occupiedRooms, room)
+			}
+		}
+
 		if len(moves) > 0 {
 			fmt.Println(strings.Join(moves, " "))
-		}
-		if !moved {
-			break
 		}
 	}
 }
 
 func Paths(path [][]string) [][]string {
-
 	chosenPaths := [][]string{path[0]}
 
 	for i := 1; i < len(path); i++ {
@@ -53,12 +74,12 @@ func CompareRooms(chosenPaths [][]string, path []string) bool {
 	return true
 }
 
-func PlaceAnts(path [][]string, ants int) map[int][]int{
+func PlaceAnts(path [][]string, ants int) map[int][]int {
 	antsOnPath := make(map[int][]int)
 
 	ant := 1
 	for ants > 0 {
-		if PlaceRecursive(path, antsOnPath,0,ant) {
+		if PlaceRecursive(path, antsOnPath, 0, ant) {
 			ants--
 			ant++
 		}
@@ -71,11 +92,11 @@ func PlaceRecursive(path [][]string, antsOnPath map[int][]int, index int, ant in
 		antsOnPath[index] = append(antsOnPath[index], ant)
 		return true
 	}
-	if len(path[index]) + len(antsOnPath[index]) <= len(path[index+1]) + len(antsOnPath[index+1]) {
+	if len(path[index])+len(antsOnPath[index]) <= len(path[index+1])+len(antsOnPath[index+1]) {
 		antsOnPath[index] = append(antsOnPath[index], ant)
 		return true
 	} else {
-		if PlaceRecursive(path, antsOnPath,index+1,ant) {
+		if PlaceRecursive(path, antsOnPath, index+1, ant) {
 			return true
 		}
 	}

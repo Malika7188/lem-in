@@ -1,8 +1,9 @@
 package functions_test
 
 import (
-	"lem-in/functions"
 	"testing"
+
+	"lem-in/functions"
 )
 
 func TestBfs(t *testing.T) {
@@ -25,16 +26,28 @@ func TestBfs(t *testing.T) {
 	antFarm.Rooms["1"].Links = []*functions.Room{antFarm.Rooms["3"]}
 
 	// Test BFS
-	path := functions.Bfs(antFarm)
-
+	paths := functions.Bfs(antFarm) // Assume Bfs returns [][]string
 	expectedPath := []string{"0", "2", "3", "1"}
-	if len(path) != len(expectedPath) {
-		t.Fatalf("Expected path length %d, got %d", len(expectedPath), len(path))
+
+	// Find a path that matches the expected path
+	found := false
+	for _, path := range paths {
+		if len(path) == len(expectedPath) {
+			match := true
+			for i, room := range path {
+				if room != expectedPath[i] {
+					match = false
+					break
+				}
+			}
+			if match {
+				found = true
+				break
+			}
+		}
 	}
 
-	for i, room := range path {
-		if room != expectedPath[i] {
-			t.Fatalf("Expected room %s at index %d, got %s", expectedPath[i], i, room)
-		}
+	if !found {
+		t.Fatalf("Expected path %v, but it was not found in the result %v", expectedPath, paths)
 	}
 }

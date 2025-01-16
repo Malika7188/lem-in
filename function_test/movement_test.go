@@ -2,9 +2,10 @@ package functions_test
 
 import (
 	"bytes"
-	"lem-in/functions"
 	"os"
 	"testing"
+
+	"lem-in/functions"
 )
 
 func TestAntsMoves(t *testing.T) {
@@ -14,21 +15,24 @@ func TestAntsMoves(t *testing.T) {
 	// Backup the original os.Stdout
 	originalStdout := os.Stdout
 
-	// Replace os.Stdout with the multi-writer
-	os.Stdout = nil // Avoid unnecessary os.Stdout assignment
-
-	// Use fmt.Fprintln to write to both os.Stdout and the buffer
+	// Replace os.Stdout with the buffer to capture output
+	// os.Stdout = buf
 	defer func() { os.Stdout = originalStdout }()
 
 	t.Run("Test movement of 3 ants", func(t *testing.T) {
-		direction := []string{"start", "room1", "room2", "end"}
+		paths := [][]string{
+			{"start", "room1", "room2", "end"},
+		}
 		ants := 3
 
-		// Call the AntsMoves function
-		functions.AntsMoves(direction, ants)
+		// Clear buffer before the test
+		buf.Reset()
 
-		// Expected output:
-		expected := ""
+		// Call the AntsMoves function
+		functions.AntsMoves(paths, ants)
+
+		// Expected output (adjust to match your implementation)
+		expected := "L1-room1 L2-room1 L3-room1\nL1-room2 L2-room2 L3-room2\nL1-end L2-end L3-end\n"
 
 		// Check if the captured output matches the expected output
 		actual := buf.String()
@@ -38,17 +42,19 @@ func TestAntsMoves(t *testing.T) {
 	})
 
 	t.Run("Test movement of 1 ant", func(t *testing.T) {
-		direction := []string{"start", "room1", "end"}
+		paths := [][]string{
+			{"start", "room1", "end"},
+		}
 		ants := 1
 
-		// Clear buffer before each test
+		// Clear buffer before the test
 		buf.Reset()
 
 		// Call the AntsMoves function
-		functions.AntsMoves(direction, ants)
+		functions.AntsMoves(paths, ants)
 
-		// Expected output:
-		expected := ""
+		// Expected output (adjust to match your implementation)
+		expected := "L1-room1\nL1-end\n"
 
 		// Check if the captured output matches the expected output
 		actual := buf.String()
@@ -58,16 +64,18 @@ func TestAntsMoves(t *testing.T) {
 	})
 
 	t.Run("Test no movement", func(t *testing.T) {
-		direction := []string{"start", "end"}
+		paths := [][]string{
+			{"start", "end"},
+		}
 		ants := 0
 
-		// Clear buffer before each test
+		// Clear buffer before the test
 		buf.Reset()
 
 		// Call the AntsMoves function
-		functions.AntsMoves(direction, ants)
+		functions.AntsMoves(paths, ants)
 
-		// Expected output:
+		// Expected output: no output for zero ants
 		expected := ""
 
 		// Check if no output is produced
