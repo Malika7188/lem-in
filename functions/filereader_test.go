@@ -4,6 +4,7 @@ import (
 	"testing"
 )
 
+// TestReader tests the Reader function
 func TestReader(t *testing.T) {
 	filename := "tests.txt"
 
