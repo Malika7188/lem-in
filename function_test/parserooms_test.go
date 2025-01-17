@@ -5,6 +5,7 @@ import (
 	"testing"
 )
 
+// TestParseRoom tests the ParseRoom function
 func TestParseRoom(t *testing.T) {
 	tests := []struct {
 		line              string
@@ -17,51 +18,51 @@ func TestParseRoom(t *testing.T) {
 		// Valid room with coordinates
 		{
 			line: "room1 1 2", IsStart: false, IsEnd: false,
-			expectedErr: false,
+			expectedErr:       false,
 			expectedStartRoom: "",
-			expectedEndRoom: "",
+			expectedEndRoom:   "",
 		},
 		// Invalid room format (less than 3 parts)
 		{
 			line: "room1 1", IsStart: false, IsEnd: false,
-			expectedErr: true,
+			expectedErr:       true,
 			expectedStartRoom: "",
-			expectedEndRoom: "",
+			expectedEndRoom:   "",
 		},
 		// Invalid coordinates (non-numeric)
 		{
 			line: "room1 a b", IsStart: false, IsEnd: false,
-			expectedErr: true,
+			expectedErr:       true,
 			expectedStartRoom: "",
-			expectedEndRoom: "",
+			expectedEndRoom:   "",
 		},
 		// First start room
 		{
 			line: "start 1 1", IsStart: true, IsEnd: false,
-			expectedErr: false,
+			expectedErr:       false,
 			expectedStartRoom: "start",
-			expectedEndRoom: "",
+			expectedEndRoom:   "",
 		},
 		// Second start room - should be added (not rejected)
 		{
 			line: "start2 2 2", IsStart: true, IsEnd: false,
-			expectedErr: false, // No error should be raised, since multiple start rooms are allowed
+			expectedErr:       false,    // No error should be raised, since multiple start rooms are allowed
 			expectedStartRoom: "start2", // The last start room added
-			expectedEndRoom: "",
+			expectedEndRoom:   "",
 		},
 		// First end room
 		{
 			line: "end 1 1", IsStart: false, IsEnd: true,
-			expectedErr: false,
+			expectedErr:       false,
 			expectedStartRoom: "", // The most recently added start room (start2)
-			expectedEndRoom: "end",
+			expectedEndRoom:   "end",
 		},
 		// Second end room - should be added (not rejected)
 		{
 			line: "end2 2 2", IsStart: false, IsEnd: true,
-			expectedErr: false, // No error should be raised, since multiple end rooms are allowed
-			expectedStartRoom: "", // The most recently added start room (start2)
-			expectedEndRoom: "end2",    // The last end room added
+			expectedErr:       false,  // No error should be raised, since multiple end rooms are allowed
+			expectedStartRoom: "",     // The most recently added start room (start2)
+			expectedEndRoom:   "end2", // The last end room added
 		},
 	}
 

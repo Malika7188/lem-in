@@ -5,7 +5,8 @@ import (
 	"strings"
 )
 
-func ParseLink(line string, antfarm *AntFarm) error{
+// ParseLink parses a link between two rooms
+func ParseLink(line string, antfarm *AntFarm) error {
 	parts := strings.Split(line, "-")
 
 	if len(parts) < 2 {

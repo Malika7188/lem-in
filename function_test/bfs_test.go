@@ -6,6 +6,7 @@ import (
 	"lem-in/functions"
 )
 
+// TestBfs tests the Bfs function
 func TestBfs(t *testing.T) {
 	// Sample ant farm setup
 	antFarm := &functions.AntFarm{

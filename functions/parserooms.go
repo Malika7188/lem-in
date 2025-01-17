@@ -6,6 +6,7 @@ import (
 	"strings"
 )
 
+// ParseRoom parses a room from a string
 func ParseRoom(line string, antfarm *AntFarm, IsStart, IsEnd bool) error {
 	parts := strings.Fields(line)
 	if len(parts) < 3 {
@@ -22,13 +23,13 @@ func ParseRoom(line string, antfarm *AntFarm, IsStart, IsEnd bool) error {
 	antfarm.Rooms[room.Name] = room
 	if IsStart {
 		if antfarm.StartRoom != "" {
-            return fmt.Errorf("multiple start rooms not allowed")
-        }
+			return fmt.Errorf("multiple start rooms not allowed")
+		}
 		antfarm.StartRoom = room.Name
 	} else if IsEnd {
 		if antfarm.EndRoom != "" {
-            return fmt.Errorf("multiple end rooms not allowed")
-        }
+			return fmt.Errorf("multiple end rooms not allowed")
+		}
 		antfarm.EndRoom = room.Name
 	}
 

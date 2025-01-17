@@ -5,6 +5,7 @@ import (
 	"testing"
 )
 
+// TestReader tests the Reader function
 func TestReader(t *testing.T) {
 	filename := "../file.txt"
 	antFarm, err := functions.Reader(filename)

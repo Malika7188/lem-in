@@ -5,6 +5,7 @@ import (
 	"testing"
 )
 
+// TestParseLink tests the ParseLink function
 func TestParseLink(t *testing.T) {
 	// Setup an example AntFarm
 	antFarm := &functions.AntFarm{
@@ -31,7 +32,7 @@ func TestParseLink(t *testing.T) {
 	// Test parsing a link to a non-existing room
 	t.Run("Link to non-existing room", func(t *testing.T) {
 		err := functions.ParseLink("0-5", antFarm)
-		
+
 		// Check if error was returned
 		if err == nil {
 			t.Fatalf("Expected ParseLink to return an error for non-existing room")

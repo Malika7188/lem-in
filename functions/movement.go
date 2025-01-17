@@ -20,7 +20,7 @@ func AntsMoves(paths [][]string, ants int) {
 			if len(paths) == 0 || len(paths[ant%len(paths)]) == 0 {
 				continue
 			}
-			
+
 			currentPath := paths[ant%len(paths)]
 			currentPos := antPositions[ant]
 
@@ -50,6 +50,7 @@ func AntsMoves(paths [][]string, ants int) {
 	}
 }
 
+// Paths selects a set of non-overlapping paths
 func Paths(path [][]string) [][]string {
 	chosenPaths := [][]string{path[0]}
 
@@ -61,6 +62,7 @@ func Paths(path [][]string) [][]string {
 	return chosenPaths
 }
 
+// CompareRooms checks if a path is non-overlapping
 func CompareRooms(chosenPaths [][]string, path []string) bool {
 	for _, v := range chosenPaths {
 		for j := 1; j < len(v)-1; j++ {
@@ -74,6 +76,7 @@ func CompareRooms(chosenPaths [][]string, path []string) bool {
 	return true
 }
 
+// PlaceAnts places ants on paths
 func PlaceAnts(path [][]string, ants int) map[int][]int {
 	antsOnPath := make(map[int][]int)
 
@@ -87,6 +90,7 @@ func PlaceAnts(path [][]string, ants int) map[int][]int {
 	return antsOnPath
 }
 
+// PlaceRecursive places an ant on a path
 func PlaceRecursive(path [][]string, antsOnPath map[int][]int, index int, ant int) bool {
 	if ant == 1 || index == len(path)-1 {
 		antsOnPath[index] = append(antsOnPath[index], ant)

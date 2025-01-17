@@ -8,6 +8,7 @@ import (
 	"strings"
 )
 
+// Reader reads a file and returns an AntFarm
 func Reader(filename string) (*AntFarm, error) {
 	files, err := os.Open(filename)
 	if err != nil {
@@ -51,6 +52,7 @@ func Reader(filename string) (*AntFarm, error) {
 	return antfarm, nil
 }
 
+// IsInt checks if a string can be converted to an integer
 func IsInt(line string) (int, bool) {
 
 	num, err := strconv.Atoi(line)

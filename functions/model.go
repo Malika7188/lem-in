@@ -1,5 +1,6 @@
 package functions
 
+// Room represents a node in the graph
 type Room struct {
 	Name    string
 	X, Y    int
@@ -8,6 +9,7 @@ type Room struct {
 	IsEnd   bool
 }
 
+// AntFarm represents the graph
 type AntFarm struct {
 	AntNumber int
 	Rooms     map[string]*Room

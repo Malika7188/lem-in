@@ -8,6 +8,7 @@ import (
 	"lem-in/functions"
 )
 
+// TestAntsMoves tests the AntsMoves function
 func TestAntsMoves(t *testing.T) {
 	// Create a buffer to capture output
 	buf := new(bytes.Buffer)
