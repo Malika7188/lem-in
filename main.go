@@ -56,7 +56,7 @@ func main() {
 	}
 
 	res := functions.Paths(path)
-	fmt.Println(res)
+	// fmt.Println(res)
 	if len(res) == 0 {
 		fmt.Println("No paths found.")
 		return
