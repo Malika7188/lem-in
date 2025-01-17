@@ -24,6 +24,10 @@ func Bfs(antfarm *AntFarm) [][]string {
 			visited[v] = true
 		}
 
+		if antfarm.Rooms[room] == nil {
+			continue
+		}
+
 		for _, links := range antfarm.Rooms[room].Links { // iterates over linked rooms of the current room
 			nextPath := []string{}
 			if !visited[links.Name] {
