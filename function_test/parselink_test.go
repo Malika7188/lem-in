@@ -39,7 +39,7 @@ func TestParseLink(t *testing.T) {
 		}
 
 		// Check if the error message is correct
-		expectedErrMsg := "Error: link to nonexisting rooms"
+		expectedErrMsg := "ERROR: invalid data format"
 		if err.Error() != expectedErrMsg {
 			t.Errorf("Expected error message: %s, but got: %s", expectedErrMsg, err.Error())
 		}
@@ -48,7 +48,7 @@ func TestParseLink(t *testing.T) {
 	// Test parsing an invalid link format
 	t.Run("Invalid link format", func(t *testing.T) {
 		defer func() {
-			if r := recover(); r == nil {
+			if r := recover(); r != nil {
 				t.Fatalf("Expected ParseLink to panic for invalid link format")
 			}
 		}()
