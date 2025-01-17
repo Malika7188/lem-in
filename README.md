@@ -43,6 +43,14 @@ roomA-roomB
 roomB-end_room
 ```
 
+### Run the Program
+To run the program, navigate to the project directory and execute the following command:
+```bash 
+go run main.go file.txt
+```
+
+The file.txt being your input file. You can use any other file instead of file.txt.
+
 Given the input file above, the program will output the step-by-step movement of ants from the start room to the end room.
 
 ```
@@ -56,5 +64,3 @@ L5-end_room
 ```
 ## License
 This project is licensed under the MIT License.
-
-This README provides an overview of the project, its components, and how to use it. You can expand it further with more detailed instructions, examples, or any additional information that might be useful for users or contributors.
